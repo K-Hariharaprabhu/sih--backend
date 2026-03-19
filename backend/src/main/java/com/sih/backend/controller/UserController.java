@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.sih.backend.model.User;
 import com.sih.backend.service.UserService;
-
+//updated
 @RestController
 @RequestMapping("/auth")
 @CrossOrigin
