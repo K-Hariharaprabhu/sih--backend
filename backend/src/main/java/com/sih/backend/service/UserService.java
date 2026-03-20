@@ -20,17 +20,10 @@ public class UserService {
     }
 
     // Login
-    public User login(String email, String password) {
-        Optional<User> userOpt = repo.findByEmail(email);
+    public User login(String email, String password, Integer studentId, String college) {
 
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-
-            if (user.getPassword().equals(password)) {
-                return user;
-            }
-        }
-
-        return null;
+        return repo
+            .findByEmailAndPasswordAndStudentIdAndCollege(email, password, studentId, college)
+            .orElse(null);
     }
 }

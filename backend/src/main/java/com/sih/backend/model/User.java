@@ -1,5 +1,4 @@
 package com.sih.backend.model;
-
 import jakarta.persistence.*;
 
 @Entity
@@ -13,6 +12,11 @@ public class User {
     private String email;
     private String password;
     private String role; // STUDENT / FACULTY / ADMIN
+    @Column(name = "student_id")
+    private Integer studentId;
+
+    @Column(name = "college")
+    private String college;
 
     // Getters and Setters
 
@@ -54,5 +58,20 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+    public Integer getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(Integer studentId) {
+        this.studentId = studentId;
+    }
+
+    public String getCollege() {
+        return college;
+    }
+
+    public void setCollege(String college) {
+        this.college = college;
     }
 }
